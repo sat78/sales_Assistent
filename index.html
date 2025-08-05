@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sales Assistant for Eastern Software Solution</title>
+  <script src="https://cdn.botframework.com/botframework-webchat/latest/webchat.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Animated background particles */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) {
+      width: 20px;
+      height: 20px;
+      top: 20%;
+      left: 20%;
+      animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+      width: 15px;
+      height: 15px;
+      top: 60%;
+      left: 80%;
+      animation-delay: 2s;
+    }
+
+    .particle:nth-child(3) {
+      width: 25px;
+      height: 25px;
+      top: 80%;
+      left: 10%;
+      animation-delay: 4s;
+    }
+
+    .particle:nth-child(4) {
+      width: 12px;
+      height: 12px;
+      top: 40%;
+      left: 60%;
+      animation-delay: 1s;
+    }
+
+    .particle:nth-child(6) {
+      width: 30px;
+      height: 30px;
+      top: 30%;
+      left: 90%;
+      animation-delay: 5s;
+    }
+
+    .particle:nth-child(7) {
+      width: 14px;
+      height: 14px;
+      top: 70%;
+      left: 30%;
+      animation-delay: 1.5s;
+    }
+
+    .particle:nth-child(8) {
+      width: 22px;
+      height: 22px;
+      top: 15%;
+      left: 40%;
+      animation-delay: 3.5s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.6;
+      }
+      33% {
+        transform: translateY(-15px) rotate(120deg) scale(1.1);
+        opacity: 0.8;
+      }
+      66% {
+        transform: translateY(-25px) rotate(240deg) scale(0.9);
+        opacity: 1;
+      }
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 10px 10px;
+      color: #ffffff;
+      animation: slideInDown 1s ease-out;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .company-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        0 0 0 3px rgba(255, 255, 255, 0.3);
+      animation: logoFloat 3s ease-in-out infinite;
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(5deg);
+      }
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      text-shadow: 
+        0 2px 10px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 255, 255, 0.2);
+      animation: glow 3s ease-in-out infinite alternate;
+      background: linear-gradient(45deg, #ffffff, #f0f0f0, #ffffff);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 3s ease-in-out infinite alternate, textShimmer 4s ease-in-out infinite;
+    }
+
+    @keyframes textShimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+      to {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animated Robot Styles */
+    .robot-container {
+      position: absolute;
+      bottom: 100px;
+      right: 100px;
+      width: 150px;
+      height: 180px;
+      z-index: 5;
+      animation: robotFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes robotFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .robot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Robot Head */
+    .robot-head {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      border-radius: 20px;
+      box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.2),
+        inset 0 2px 5px rgba(255, 255, 255, 0.8);
+      animation: headTilt 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes headTilt {
+      0% {
+        transform: translateX(-50%) rotate(-2deg);
+      }
+      100% {
+        transform: translateX(-50%) rotate(2deg);
+      }
+    }
+
+    /* Robot Eyes */
+    .robot-eyes {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+    }
+
+    .robot-eye {
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(145deg, #667eea, #764ba2);
+      border-radius: 50%;
+      box-shadow: 
+        0 0 10px rgba(102, 126, 234, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      animation: eyeBlink 4s ease-in-out infinite;
+    }
+
+    @keyframes eyeBlink {
+      0%, 90%, 100% {
+        transform: scaleY(1);
+      }
+      95% {
+        transform: scaleY(0.1);
+      }
+    }
+
+    /* Robot Mouth */
+    .robot-mouth {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 25px;
+      height: 8px;
+      background: #667eea;
+      border-radius: 10px;
+      animation: mouthMove 2s ease-in-out infinite;
+    }
+
+    @keyframes mouthMove {
+      0%, 100% {
+        width: 25px;
+        border-radius: 10px;
+      }
+      50% {
+        width: 30px;
+        border-radius: 15px;
+      }
+    }
+
+    /* Robot Antenna */
+    .robot-antenna {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 15px;
+      background: #764ba2;
+      border-radius: 2px;
+    }
+
+    .robot-antenna::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -3px;
+      width: 9px;
+      height: 9px;
+      background: #f093fb;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(240, 147, 251, 0.8);
+      animation: antennaBlink 2s ease-in-out infinite;
+    }
+
+    @keyframes antennaBlink {
+      0%, 50%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      25%, 75% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+    }
+
+    /* Robot Body */
+    .robot-body {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 70px;
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      border-radius: 15px;
+      box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.2),
+        inset 0 2px 5px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Robot Chest Panel */
+    .robot-chest {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 30px;
+      background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+      border-radius: 8px;
+      border: 2px solid #667eea;
+    }
+
+    /* Robot Heart/Power */
+    .robot-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      background: #2ecc71;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(46, 204, 113, 0.8);
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.3);
+      }
+    }
+
+    /* Robot Arms */
+    .robot-arm {
+      position: absolute;
+      top: 80px;
+      width: 15px;
+      height: 40px;
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .robot-arm.left {
+      left: 15px;
+      animation: armWaveLeft 3s ease-in-out infinite;
+    }
+
+    .robot-arm.right {
+      right: 15px;
+      animation: armWaveRight 3s ease-in-out infinite;
+    }
+
+    @keyframes armWaveLeft {
+      0%, 100% {
+        transform: rotate(-10deg);
+      }
+      50% {
+        transform: rotate(-30deg);
+      }
+    }
+
+    @keyframes armWaveRight {
+      0%, 100% {
+        transform: rotate(10deg);
+      }
+      50% {
+        transform: rotate(30deg);
+      }
+    }
+
+    /* Robot Legs */
+    .robot-leg {
+      position: absolute;
+      bottom: 20px;
+      width: 12px;
+      height: 35px;
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .robot-leg.left {
+      left: 35px;
+    }
+
+    .robot-leg.right {
+      right: 35px;
+    }
+
+    /* Robot Feet */
+    .robot-foot {
+      position: absolute;
+      bottom: -8px;
+      left: -3px;
+      width: 18px;
+      height: 8px;
+      background: #667eea;
+      border-radius: 4px;
+    }
+
+    /* Enhanced Chat Wrapper */
+    #chat-wrapper {
+      width: 100%;
+      max-width: 1000px;
+      height: 80vh;
+      background: #ffffff;
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 
+        0 25px 80px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* Chat Header */
+    .chat-header {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-header-avatar {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .chat-header-info h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chat-header-info p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: statusPulse 2s infinite;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-btn {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    /* Chat Content Area */
+    .chat-content {
+      height: calc(100% - 72px);
+      background: #f8fafc;
+    }
+
+    #chat-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+      background-size: 300% 100%;
+      animation: shimmer 4s linear infinite;
+    }
+
+    #chat-wrapper::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.1) 0%, 
+        rgba(255, 255, 255, 0.05) 50%, 
+        rgba(255, 255, 255, 0.1) 100%);
+      pointer-events: none;
+      animation: backgroundPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes backgroundPulse {
+      0%, 100% {
+        opacity: 0.5;
+      }
+      50% {
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -300% 0;
+      }
+      100% {
+        background-position: 300% 0;
+      }
+    }
+
+    #webchat {
+      height: 100%;
+      width: 100%;
+      border-radius: 0;
+      background: #f8fafc;
+    }
+
+    /* Enhanced Toggle Button */
+    #toggle-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 
+        0 8px 25px rgba(102, 126, 234, 0.4),
+        0 0 0 0 rgba(102, 126, 234, 0.7);
+      z-index: 999;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: pulse 2s infinite;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    #toggle-button:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 
+        0 12px 35px rgba(102, 126, 234, 0.6),
+        0 0 0 0 rgba(102, 126, 234, 0.7);
+    }
+
+    #toggle-button:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 
+          0 8px 25px rgba(102, 126, 234, 0.4),
+          0 0 0 0 rgba(102, 126, 234, 0.7);
+      }
+      70% {
+        box-shadow: 
+          0 8px 25px rgba(102, 126, 234, 0.4),
+          0 0 0 10px rgba(102, 126, 234, 0);
+      }
+      100% {
+        box-shadow: 
+          0 8px 25px rgba(102, 126, 234, 0.4),
+          0 0 0 0 rgba(102, 126, 234, 0);
+      }
+    }
+
+    /* Chat states with enhanced animations */
+    #chat-wrapper.open {
+      display: block !important;
+      animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    #chat-wrapper.closed {
+      display: none !important;
+      animation: slideOutDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .robot-container.chat-open {
+      transform: translateX(-320px);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideOutDown {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+    }
+
+    /* Enhanced error styling */
+    .webchat__error {
+      color: #e74c3c;
+      background: linear-gradient(135deg, #ffeaea, #ffe0e0);
+      border-radius: 16px;
+      padding: 15px;
+      margin: 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(231, 76, 60, 0.2);
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.1);
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .webchat__error__icon {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .webchat__error__retry {
+      cursor: pointer;
+      color: #667eea;
+      text-decoration: none;
+      margin-left: 10px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(102, 126, 234, 0.1);
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .webchat__error__retry:hover {
+      background: rgba(102, 126, 234, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Enhanced loading animation */
+    .loading-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 5px;
+    }
+
+    .loading-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #667eea;
+      animation: loadingDots 1.4s ease-in-out infinite both;
+    }
+
+    .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+    .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes loadingDots {
+      0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      #chat-wrapper {
+        height: 85vh;
+        margin: 0 10px;
+        max-width: calc(100% - 20px);
+      }
+      
+      #toggle-button {
+        bottom: 20px;
+        right: 20px;
+        padding: 15px;
+        font-size: 1.5rem;
+      }
+
+      .robot-container {
+        right: 20px;
+        bottom: 80px;
+        width: 100px;
+        height: 120px;
+      }
+
+      .robot-head {
+        width: 60px;
+        height: 60px;
+      }
+
+      .robot-body {
+        width: 45px;
+        height: 55px;
+        top: 50px;
+      }
+
+      .robot-container.chat-open {
+        transform: translateX(-250px);
+      }
+    }
+
+    /* Smooth scroll behavior */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Additional visual enhancements */
+    .status-indicator {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2ecc71;
+      animation: statusPulse 2s infinite;
+    }
+
+    @keyframes statusPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(94, 169, 222, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <header>
+    <h1>🚀 Sales Assistant for Eastern Software Solution</h1>
+    <p>Your virtual assistant for sales, product inquiries & support</p>
+  </header>
+
+  <!-- Animated Robot -->
+  <div class="robot-container" id="robot-container">
+    <div class="robot">
+      <div class="robot-head">
+        <div class="robot-antenna"></div>
+        <div class="robot-eyes">
+          <div class="robot-eye"></div>
+          <div class="robot-eye"></div>
+        </div>
+        <div class="robot-mouth"></div>
+      </div>
+      <div class="robot-body">
+        <div class="robot-chest">
+          <div class="robot-heart"></div>
+        </div>
+      </div>
+      <div class="robot-arm left"></div>
+      <div class="robot-arm right"></div>
+      <div class="robot-leg left">
+        <div class="robot-foot"></div>
+      </div>
+      <div class="robot-leg right">
+        <div class="robot-foot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Chat Wrapper -->
+  <div id="chat-wrapper" class="closed">
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-header-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h3>Sales Assistant</h3>
+          <p><span class="status-dot"></span> Usually reply time: 20 to 30 Seconds</p>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="header-btn" title="More options">⋯</button>
+        <button class="header-btn" id="close-chat-btn" title="Close chat">✕</button>
+      </div>
+    </div>
+    
+    <!-- Chat Content -->
+    <div class="chat-content">
+      <div id="webchat" role="main"></div>
+      <div id="loading" class="loading-indicator" style="display: none;">
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+        <div class="loading-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enhanced Toggle Button -->
+  <button id="toggle-button" title="Open Chat">💬</button>
+
+  <script>
+    // Show loading indicator
+    function showLoading() {
+      document.getElementById('loading').style.display = 'flex';
+    }
+
+    // Hide loading indicator
+    function hideLoading() {
+      document.getElementById('loading').style.display = 'none';
+    }
+
+    // Initialize Direct Line with error handling
+    let directLine;
+    try {
+      showLoading();
+      directLine = window.WebChat.createDirectLine({
+        secret: 'CGsvAkh5i2mQmeayKtggM34KNNlu4FZPU2yuW2UoYvuXYIHDbTWfJQQJ99BHAC3pKaRAArohAAABAZBS1cpo.CHOtSMTTQ4fGDVYXnTNbSJlPFGOjfhw149mqaXlX7aH5Z73156evJQQJ99BHAC3pKaRAArohAAABAZBS2xea'
+      });
+      
+      // Hide loading when connection is established
+      directLine.connectionStatus$.subscribe(connectionStatus => {
+        if (connectionStatus === 2) { // Connected
+          hideLoading();
+        }
+      });
+
+    } catch (error) {
+      console.error('Failed to initialize Direct Line:', error);
+      hideLoading();
+    }
+
+    // Enhanced Web Chat rendering
+    window.WebChat.renderWebChat({
+      directLine,
+      
+      styleOptions: {
+       
+        backgroundColor: '#E6F4F1',
+        
+        // Enhanced bubble styling
+        bubbleBackground: '#ffffff',
+        bubbleTextColor: '#374151',
+        bubbleFromUserBackground: '#2563eb',
+        bubbleFromUserTextColor: '#ffffff',
+        bubbleBorderRadius: 18,
+        bubbleMaxWidth: 300,
+        bubbleMinHeight: 40,
+        bubbleBorder: '1px solid #e5e7eb',
+        
+        // Avatar enhancements
+        botAvatarInitials: 'SA',
+        userAvatarInitials: 'U',
+        botAvatarBackgroundColor: '#2563eb',
+        userAvatarBackgroundColor: '#6b7280',
+        
+        // Input styling
+        sendBoxBackground: '#ffffff',
+        sendBoxBorderRadius: 20,
+        sendBoxHeight: 50,
+        sendBoxTextColor: '#374151',
+        sendBoxBorder: '1px solid #d1d5db',
+        
+        // Button styling
+        primaryAccent: '#2563eb',
+        accent: '#1d4ed8',
+        
+        // Hide upload button
+        hideUploadButton: false,
+        
+        // Scroll behavior
+        autoScrollSnapOnActivity: true,
+        autoScrollSnapOnPage: true,
+        
+        // Timestamps
+        showAvatarInGroup: true,
+        timestampColor: 'rgba(0, 0, 0, 0.5)',
+        
+        // Enhanced animations
+        groupTimestamp: 5000,
+        
+        // Additional styling
+        subtle: 'rgba(0, 0, 0, 0.6)',
+        cardEmphasisBackgroundColor: 'rgba(102, 126, 234, 0.1)',
+        
+        // Error styling
+        errorMessage: {
+          showError: true,
+          message: '🔄 Connection issue detected. Retrying...',
+          style: 'webchat__error',
+          retryButton: true
+        }
+      },
+      
+      // Enhanced error handling
+      directLineError: function (error) {
+        console.error('Direct Line Error:', error);
+        const retryButton = document.createElement('span');
+        retryButton.classList.add('webchat__error__retry');
+        retryButton.innerHTML = '🔄 Retry Connection';
+        retryButton.addEventListener('click', () => {
+          showLoading();
+          setTimeout(() => {
+            window.location.reload();
+          }, 500);
+        });
+        
+        const errorContainer = document.querySelector('.webchat__error');
+        if (errorContainer) {
+          errorContainer.appendChild(retryButton);
+        }
+      }
+
+    }, document.getElementById('webchat'));
+
+    // Enhanced toggle button functionality
+    const toggleButton = document.getElementById('toggle-button');
+    const chatWrapper = document.getElementById('chat-wrapper');
+    const robotContainer = document.getElementById('robot-container');
+    const closeChatBtn = document.getElementById('close-chat-btn');
+    let isOpen = false;
+
+    function openChat() {
+      chatWrapper.classList.remove('closed');
+      chatWrapper.classList.add('open');
+      chatWrapper.style.display = 'block';
+      robotContainer.classList.add('chat-open');
+      toggleButton.innerHTML = '✖️';
+      toggleButton.title = 'Close Chat';
+      isOpen = true;
+      
+      // Focus on input when opened
+      setTimeout(() => {
+        const input = document.querySelector('[data-testid="sendbox-text-input"]');
+        if (input) input.focus();
+      }, 500);
+    }
+
+    function closeChat() {
+      chatWrapper.classList.remove('open');
+      chatWrapper.classList.add('closed');
+      setTimeout(() => {
+        chatWrapper.style.display = 'none';
+      }, 300);
+      robotContainer.classList.remove('chat-open');
+      toggleButton.innerHTML = '💬';
+      toggleButton.title = 'Open Chat';
+      isOpen = false;
+    }
+
+    toggleButton.addEventListener('click', () => {
+      if (!isOpen) {
+        openChat();
+      } else {
+        closeChat();
+      }
+    });
+
+    // Close button in header
+    closeChatBtn.addEventListener('click', () => {
+      if (isOpen) {
+        closeChat();
+      }
+    });
+
+    // Add keyboard shortcut (Escape to close)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        toggleButton.click();
+      }
+    });
+
+    // Add click outside to close functionality
+    document.addEventListener('click', (e) => {
+      if (isOpen && !chatWrapper.contains(e.target) && !toggleButton.contains(e.target)) {
+        // Uncomment the line below if you want click-outside-to-close functionality
+        // toggleButton.click();
+      }
+    });
+
+    // Enhanced connection status monitoring
+    if (directLine) {
+      directLine.connectionStatus$.subscribe(connectionStatus => {
+        const statusIndicator = document.querySelector('.status-indicator');
+        if (statusIndicator) {
+          switch (connectionStatus) {
+            case 0: // Uninitialized
+              statusIndicator.style.background = '#95a5a6';
+              break;
+            case 1: // Connecting
+              statusIndicator.style.background = '#f39c12';
+              break;
+            case 2: // Online
+              statusIndicator.style.background = '#2ecc71';
+              break;
+            case 3: // ExpiredToken
+            case 4: // FailedToConnect
+            case 5: // Ended
+              statusIndicator.style.background = '#e74c3c';
+              break;
+          }
+        }
+      });
+    }
+
+    // Add smooth scroll to chat messages
+    const observer = new MutationObserver(() => {
+      const transcriptContainer = document.querySelector('[role="log"]');
+      if (transcriptContainer) {
+        transcriptContainer.scrollTop = transcriptContainer.scrollHeight;
+      }
+    });
+
+    // Start observing when chat is opened
+    setTimeout(() => {
+      const webchatElement = document.getElementById('webchat');
+      if (webchatElement) {
+        observer.observe(webchatElement, {
+          childList: true,
+          subtree: true
+        });
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
